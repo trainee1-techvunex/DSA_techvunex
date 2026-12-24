@@ -94,11 +94,18 @@ img{max-width:100%}
 .demobar .wrap{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-block:7px}
 .demo-tag{font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:11px;color:var(--accent)}
 .demo-tabs{display:flex;gap:4px;flex-wrap:wrap}
-.demo-tabs a{color:var(--on-brand-muted);text-decoration:none;padding:5px 11px;border-radius:999px;font-weight:500}
+.demo-tabs a{display:inline-flex;align-items:center;gap:6px;color:var(--on-brand-muted);text-decoration:none;padding:5px 11px;border-radius:999px;font-weight:500}
+.demo-tabs a .ic{font-size:14px}
 .demo-tabs a:hover{color:var(--on-brand)}
 .demo-tabs a.on{background:var(--brand-2);color:var(--on-brand);font-weight:600}
-.demo-reset{margin-left:auto;background:none;border:1px solid var(--brand-2);color:var(--on-brand-muted);border-radius:999px;padding:4px 11px;cursor:pointer;font-size:12px}
-.demo-reset:hover{color:var(--on-brand)}
+/* Phones: the four sections become an equal-width segmented control, icon over label. */
+@media (max-width:620px){
+  .demobar .wrap{padding-block:8px}
+  .demo-tag{display:none}
+  .demo-tabs{flex:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:4px;border-radius:14px;background:#F1F6F3;box-shadow:inset 0 0 0 1px #E1EAE5}
+  .demo-tabs a{flex-direction:column;justify-content:center;gap:3px;padding:7px 2px;border-radius:10px;font-size:11px;line-height:1.2;text-align:center;min-height:48px}
+  .demo-tabs a .ic{font-size:18px}
+}
 
 /* Buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;border-radius:10px;padding:10px 18px;font-weight:600;cursor:pointer;text-decoration:none;line-height:1.2;white-space:nowrap;transition:background .15s,border-color .15s,color .15s}
@@ -181,8 +188,25 @@ input[type=checkbox],input[type=radio]{accent-color:var(--primary);width:18px;he
 .nav a:hover{background:var(--surface-2)}
 .nav a.on{background:var(--surface-2);font-weight:700}
 .menu-btn{display:none}
+.head-tools{display:flex;align-items:center;gap:8px}
+.reset-btn .ic{font-size:14px}
+@media (max-width:480px){
+  .site-head .wrap{gap:10px}
+  .reset-btn{padding:6px 9px}
+  .reset-btn span{display:none}
+}
+@media (max-width:380px){.brand-name{font-size:17px}.brand-name span{font-size:13px}}
+@media (max-width:340px){.site-head .wrap{gap:8px}.head-tools{gap:6px}.menu-btn{padding:6px 10px}}
+/* Small laptops: full nav is visible, so keep Reset icon-only to stop the links wrapping. */
+@media (min-width:981px) and (max-width:1200px){
+  .site-head .wrap{gap:12px}
+  .nav a{padding:8px 8px;font-size:13.5px;white-space:nowrap}
+  .reset-btn{padding:6px 9px}
+  .reset-btn span{display:none}
+}
 @media (max-width:980px){
-  .menu-btn{display:inline-flex;margin-left:auto}
+  .menu-btn{display:inline-flex}
+  .head-tools{margin-left:auto}
   .head-cta{display:none}
   .nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--surface);border-bottom:1px solid var(--line);padding-block:8px 14px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));box-shadow:var(--shadow)}
   .site-head.open .nav{display:flex}
@@ -970,8 +994,6 @@ form[data-form="track"],form[data-form="contact"]{border-radius:20px;box-shadow:
 .demo-tabs a{color:#5B6E69}
 .demo-tabs a:hover{color:#0F2420}
 .demo-tabs a.on{background:#ECFDF5;color:#047857;box-shadow:inset 0 0 0 1px #A7F3D0}
-.demo-reset{border-color:#DCE7E2;color:#5B6E69}
-.demo-reset:hover{color:#0F2420;border-color:#5B6E69}
 .site-head{box-shadow:0 1px 0 #DCE7E2}
 .hero{background:radial-gradient(circle at 85% 18%,rgba(16,185,129,.14),transparent 40%),radial-gradient(circle at 5% 95%,rgba(234,179,8,.12),transparent 35%),linear-gradient(180deg,#F1FBF6,#FFFFFF);color:#0F2420;border-bottom:1px solid #DCE7E2}
 .hero h1{color:#061826}
@@ -1109,6 +1131,14 @@ form[data-form="contact"] .ph{font-size:17px}
 .app-frame-t b{display:block;font-size:14px}
 .app-frame-t small{display:block;font-size:12px;color:var(--muted)}
 .app-frame{display:block;width:100%;height:calc(100vh - 46px - 60px);min-height:640px;border:0;background:#EEF2EF}
+/* Phones: one compact title row so the embedded app fills the rest of the screen. */
+@media (max-width:620px){
+  .app-frame-bar{flex-wrap:nowrap;padding-block:8px}
+  .app-frame-t .prod-ic,.app-frame-t small{display:none}
+  .app-frame-t>div{min-width:0}
+  .app-frame-t b{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .app-frame{height:calc(100vh - 122px);height:calc(100dvh - 122px);min-height:520px}
+}
 </style>
 </head>
 <body>
@@ -1413,12 +1443,15 @@ function appFrame() {
 }
 function demoBar(r) {
   const site = ['home', 'loans', 'about', 'contact', 'track', 'partner'].includes(r);
-  const tabs = [['home', 'Website', site], ['apply', 'Apply Loan', r === 'apply'], ['admin', 'Admin Panel', r === 'admin'], ['app', 'Mobile App', r === 'app']];
-  return `<div class="demobar"><div class="wrap"><span class="demo-tag">Prototype</span><nav class="demo-tabs" aria-label="Prototype sections">${tabs.map(([h, l, on]) => `<a href="#${h}" class="${on ? 'on' : ''}">${l}</a>`).join('')}</nav><button class="demo-reset" data-act="askReset">Reset demo data</button></div></div>`;
+  const tabs = [['home', 'Website', 'home', site], ['apply', 'Apply Loan', 'doc', r === 'apply'], ['admin', 'Admin Panel', 'shield', r === 'admin'], ['app', 'Mobile App', 'phone', r === 'app']];
+  return `<div class="demobar"><div class="wrap"><span class="demo-tag">Prototype</span><nav class="demo-tabs" aria-label="Prototype sections">${tabs.map(([h, l, ic, on]) => `<a href="#${h}" class="${on ? 'on' : ''}"${on ? ' aria-current="page"' : ''}>${icon(ic)}<span>${l}</span></a>`).join('')}</nav></div></div>`;
+}
+function resetBtn() {
+  return `<button class="btn btn-ghost btn-sm reset-btn" data-act="askReset" title="Reset demo data" aria-label="Reset demo data">${icon('refresh')}<span>Reset</span></button>`;
 }
 function siteHead(r) {
   const links = [['home', 'Home'], ['loans', 'Loans'], ['about', 'About us'], ['track', 'Track application'], ['contact', 'Contact'], ['partner', 'Become a partner']];
-  return `<header class="site-head" id="siteHead"><div class="wrap">${brandHtml()}<nav class="nav" id="siteNav">${links.map(([h, l]) => `<a href="#${h}" class="${r === h ? 'on' : ''}">${l}</a>`).join('')}</nav><a href="#apply" class="btn btn-accent head-cta">Apply now</a><button class="btn btn-ghost btn-sm menu-btn" data-act="toggleNav" aria-controls="siteNav" aria-expanded="false">Menu</button></div></header>`;
+  return `<header class="site-head" id="siteHead"><div class="wrap">${brandHtml()}<nav class="nav" id="siteNav">${links.map(([h, l]) => `<a href="#${h}" class="${r === h ? 'on' : ''}">${l}</a>`).join('')}</nav><a href="#apply" class="btn btn-accent head-cta">Apply now</a><div class="head-tools">${resetBtn()}<button class="btn btn-ghost btn-sm menu-btn" data-act="toggleNav" aria-controls="siteNav" aria-expanded="false">Menu</button></div></div></header>`;
 }
 function siteFoot() {
   return `<footer class="site-foot"><div class="wrap">
@@ -2126,7 +2159,7 @@ function renderAdmin() {
   return `<div class="admin">
     <aside class="side"><div class="side-in">${brandHtml('#admin')}<p class="side-label">Main menu</p><nav class="side-nav" aria-label="Admin">${ADMIN_TABS.map(([k, l]) => `<button class="${tab === k ? 'on' : ''}" data-act="adminTab" data-tab="${k}"><span class="nav-l">${icon(ADMIN_ICON[k])}${l}</span>${counts[k] ? `<span class="count">${counts[k]}</span>` : ''}</button>`).join('')}</nav><div class="side-card"><span class="avatar">${initials(u.name)}</span><div><b>${esc(u.name)}</b><small>${esc(u.role)}</small></div><button class="side-out" data-act="adminLogout" aria-label="Log out">${icon('logout')}</button></div></div></aside>
     <main class="admin-main">
-      <header class="admin-top"><div><p class="crumb">Admin panel <span>›</span> ${open ? 'Loan applications' : titles[tab]}</p><h1>${open ? 'Application ' + esc(open.id) : titles[tab]}</h1></div><div class="who"><span class="today-chip">${icon('clock')}${new Date().toLocaleDateString('en-IN', { weekday: 'short', day: '2-digit', month: 'short', year: 'numeric' })}</span><span class="avatar">${initials(u.name)}</span><span class="who-name"><b>${esc(u.name)}</b><br>${esc(u.role)}</span><button class="btn btn-ghost btn-sm" data-act="adminLogout">${icon('logout')}Log out</button></div></header>
+      <header class="admin-top"><div><p class="crumb">Admin panel <span>›</span> ${open ? 'Loan applications' : titles[tab]}</p><h1>${open ? 'Application ' + esc(open.id) : titles[tab]}</h1></div><div class="who"><span class="today-chip">${icon('clock')}${new Date().toLocaleDateString('en-IN', { weekday: 'short', day: '2-digit', month: 'short', year: 'numeric' })}</span><span class="avatar">${initials(u.name)}</span><span class="who-name"><b>${esc(u.name)}</b><br>${esc(u.role)}</span>${resetBtn()}<button class="btn btn-ghost btn-sm" data-act="adminLogout">${icon('logout')}Log out</button></div></header>
       ${open ? loanDetail(open) : ADMIN_VIEW[tab]()}
     </main>
   </div>`;
